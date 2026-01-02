@@ -1,0 +1,318 @@
+body {
+    font-family: "Plus Jakarta Sans", sans-serif !important;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+.container {
+    flex: 1;
+}
+
+.navbar {
+    height: 5rem;
+    background-color: white;
+}
+
+.fa-earth-americas {
+    color: #fe424d;
+    font-size: 2rem;
+}
+
+.nav-link {
+    color: #222222 !important;
+}
+
+/* Footer */
+
+.f-info-links a {
+    text-decoration: none;
+    color: #222222;
+}
+
+.f-info-links a:hover {
+    text-decoration: underline;
+}
+
+.f-info-links, .f-info-socials, .f-info-brand{
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.f-info-socials i {
+    margin-right: 1rem;
+    font-size: 1.2rem;
+}
+
+.f-info {
+    text-align: center;
+    display: flex;
+    height: 8rem;
+    background-color: #ebebeb;
+    flex-wrap: wrap;
+    align-items: space-evenly;
+    justify-content: center;
+}
+
+/* CARDS */
+
+.listing-card {
+    border: none !important;
+    margin-bottom: 2rem;
+}
+
+.card-imp-top {
+    border-radius: 1rem;
+    width: 100% !important;
+    object-fit: cover !important;
+}
+
+
+.card-body {
+    padding: 0 !important;
+}
+
+.card-text p {
+    font-weight: 400 !important;
+}
+
+.listing-link {
+    text-decoration: none !important;
+}
+
+/* card-clickable effect  */
+
+.card-img-overlay {
+    opacity: 0;
+}
+
+.card-img-overlay:hover {
+    opacity:0.2 ;
+    background-color: white;
+}
+
+.add-btn {
+    background-color: #fe424d !important;
+    border: none !important;
+}
+
+.add-btn:hover {
+    background-color: #e03a42 !important;
+}
+
+.btns {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.show-img {
+    width: 100%;
+    height: auto;
+    border-radius: 1.5rem;
+    object-fit: cover;
+}
+
+/* map */
+#map {
+    height: 400px;
+    width: 80vh;
+}
+/*
+ Search and Filter Styles */
+.search-filter-container {
+    margin-bottom: 2rem;
+    padding: 1rem 0;
+}
+
+.search-bar-wrapper {
+    margin-bottom: 1.5rem;
+}
+
+.search-form {
+    display: flex;
+    justify-content: center;
+}
+
+.search-input-group {
+    display: flex;
+    align-items: center;
+    background-color: white;
+    border: 1px solid #dddddd;
+    border-radius: 2rem;
+    padding: 0.5rem 1rem;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.08), 0 4px 12px rgba(0,0,0,0.05);
+    max-width: 600px;
+    width: 100%;
+}
+
+.search-icon {
+    color: #222222;
+    margin-right: 0.5rem;
+}
+
+.search-input {
+    border: none;
+    outline: none;
+    flex: 1;
+    font-size: 0.95rem;
+    padding: 0.5rem;
+}
+
+.search-btn {
+    background-color: #fe424d;
+    color: white;
+    border: none;
+    border-radius: 1.5rem;
+    padding: 0.5rem 1.5rem;
+    cursor: pointer;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.search-btn:hover {
+    background-color: #e03a42;
+}
+
+.filter-toggle-wrapper {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    padding: 1rem 0;
+    border-top: 1px solid #ebebeb;
+    border-bottom: 1px solid #ebebeb;
+}
+
+.filters-container {
+    display: flex;
+    gap: 2rem;
+    overflow-x: auto;
+    flex: 1;
+    padding: 0.5rem 0;
+}
+
+.filters-container::-webkit-scrollbar {
+    height: 4px;
+}
+
+.filters-container::-webkit-scrollbar-thumb {
+    background-color: #dddddd;
+    border-radius: 2px;
+}
+
+.filter-btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.3rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    transition: all 0.2s;
+    border-bottom: 2px solid transparent;
+    white-space: nowrap;
+    opacity: 0.6;
+}
+
+.filter-btn:hover {
+    opacity: 1;
+    border-bottom-color: #dddddd;
+}
+
+.filter-btn.active {
+    opacity: 1;
+    border-bottom-color: #222222;
+}
+
+.filter-btn i {
+    font-size: 1.5rem;
+    color: #717171;
+}
+
+.filter-btn span {
+    font-size: 0.75rem;
+    color: #222222;
+    font-weight: 500;
+}
+
+.tax-toggle-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.tax-toggle {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    -webkit-user-select: none;
+    user-select: none;
+    padding: 0.75rem 1rem;
+    border: 1px solid #dddddd;
+    border-radius: 0.75rem;
+    transition: all 0.2s;
+}
+
+.tax-toggle:hover {
+    border-color: #222222;
+}
+
+.tax-toggle-text {
+    font-size: 0.85rem;
+    color: #222222;
+    font-weight: 500;
+}
+
+.tax-checkbox {
+    display: none;
+}
+
+.tax-slider {
+    position: relative;
+    width: 40px;
+    height: 24px;
+    background-color: #dddddd;
+    border-radius: 24px;
+    transition: background-color 0.3s;
+}
+
+.tax-slider::before {
+    content: "";
+    position: absolute;
+    width: 18px;
+    height: 18px;
+    left: 3px;
+    top: 3px;
+    background-color: white;
+    border-radius: 50%;
+    transition: transform 0.3s;
+}
+
+.tax-checkbox:checked + .tax-slider {
+    background-color: #222222;
+}
+
+.tax-checkbox:checked + .tax-slider::before {
+    transform: translateX(16px);
+}
+
+@media (max-width: 768px) {
+    .filter-toggle-wrapper {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+    
+    .filters-container {
+        width: 100%;
+    }
+    
+    .tax-toggle-wrapper {
+        width: 100%;
+        justify-content: center;
+    }
+}

@@ -1,0 +1,97 @@
+<% layout("/layouts/boilerplate") -%>
+<body>
+    <!-- Search and Filter Section -->
+    <div class="search-filter-container">
+        <div class="search-bar-wrapper">
+            <form action="/listings" method="GET" class="search-form">
+                <div class="search-input-group">
+                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                    <input type="text" name="search" class="search-input" placeholder="Search destinations" value="<%= typeof search !== 'undefined' ? search : '' %>">
+                    <button type="submit" class="search-btn">
+                        <i class="fa-solid fa-search"></i> Search
+                    </button>
+                </div>
+            </form>
+        </div>
+
+        <div class="filter-toggle-wrapper">
+            <div class="filters-container">
+                <button class="filter-btn" data-filter="all">
+                    <i class="fa-solid fa-fire"></i>
+                    <span>Trending</span>
+                </button>
+                <button class="filter-btn" data-filter="rooms">
+                    <i class="fa-solid fa-bed"></i>
+                    <span>Rooms</span>
+                </button>
+                <button class="filter-btn" data-filter="iconic">
+                    <i class="fa-solid fa-city"></i>
+                    <span>Iconic Cities</span>
+                </button>
+                <button class="filter-btn" data-filter="mountains">
+                    <i class="fa-solid fa-mountain"></i>
+                    <span>Mountains</span>
+                </button>
+                <button class="filter-btn" data-filter="castles">
+                    <i class="fa-solid fa-fort-awesome"></i>
+                    <span>Castles</span>
+                </button>
+                <button class="filter-btn" data-filter="pools">
+                    <i class="fa-solid fa-person-swimming"></i>
+                    <span>Amazing Pools</span>
+                </button>
+                <button class="filter-btn" data-filter="camping">
+                    <i class="fa-solid fa-campground"></i>
+                    <span>Camping</span>
+                </button>
+                <button class="filter-btn" data-filter="farms">
+                    <i class="fa-solid fa-tractor"></i>
+                    <span>Farms</span>
+                </button>
+                <button class="filter-btn" data-filter="arctic">
+                    <i class="fa-solid fa-snowflake"></i>
+                    <span>Arctic</span>
+                </button>
+                <button class="filter-btn" data-filter="domes">
+                    <i class="fa-solid fa-igloo"></i>
+                    <span>Domes</span>
+                </button>
+                <button class="filter-btn" data-filter="boats">
+                    <i class="fa-solid fa-ship"></i>
+                    <span>Boats</span>
+                </button>
+            </div>
+
+            <div class="tax-toggle-wrapper">
+                <label class="tax-toggle">
+                    <span class="tax-toggle-text">Display total after taxes</span>
+                    <input type="checkbox" id="taxToggle" class="tax-checkbox">
+                    <span class="tax-slider"></span>
+                </label>
+            </div>
+        </div>
+    </div>
+
+    <h3>All Listings</h3>
+
+    <div class="row row-cols-lg-3 row-cols-md-3 row-cols-sm-1" id="listingsContainer">
+        <% if(allListings.length === 0) { %>
+            <div class="col-12">
+                <p class="text-center text-muted">No listings found. Try a different search or filter.</p>
+            </div>
+        <% } else { %>
+            <% for(let listing of allListings) { %>
+            <a href="/listings/<%= listing.id %>" class="listing-link" data-title="<%= listing.title.toLowerCase() %>" data-location="<%= listing.location.toLowerCase() %>" data-country="<%= listing.country.toLowerCase() %>">
+                <div class="card col listing-card">
+                    <img src="<%= listing.image.url %>" class="card-img-top" alt="listing image" style="height: 20rem;">
+                    <div class="card-img-overlay"></div>
+                    <div class="card-body">
+                        <p class="card-text"> <b><%= listing.title %></b>
+                <br>&#8377; <%= listing.price.toLocaleString("en-US") %>/night</p>
+            </div>
+            </div>
+            </a>
+            <% } %>
+        <% } %>
+    </div>
+</body>
